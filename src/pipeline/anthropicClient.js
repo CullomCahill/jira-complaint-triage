@@ -1,7 +1,10 @@
 import { fetch } from '@forge/api';
 
 const ANTHROPIC_API_URL = 'https://api.anthropic.com/v1/messages';
-const MODEL = 'claude-sonnet-4-20250514';
+// Override per environment with: forge variables set ANTHROPIC_MODEL <model-id>
+// Check https://platform.claude.com/docs/en/about-claude/model-deprecations before changing.
+export const DEFAULT_MODEL = 'claude-sonnet-5-5';
+export const MODEL = process.env.ANTHROPIC_MODEL || DEFAULT_MODEL;
 
 /**
  * Makes a single call to the Anthropic API.
